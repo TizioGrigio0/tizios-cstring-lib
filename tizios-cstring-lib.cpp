@@ -12,6 +12,7 @@ char* CloneCstring(const char* string) {
 // Clones a string up to a given length
 // Caller must ensure that the given length is not larger than the string they want to clone
 // Caller must free the clone to avoid memory leaks.
+// REMINDER: if '\0' isn't present in the string you are trying to clone, it will not be present in the clone of that string.
 char* CloneCstring(const char* string, const unsigned int& strLen) {
     if (strLen == 0) return nullptr;
 
@@ -167,6 +168,7 @@ unsigned int CstringUppercaseCounter(const char* string) {
     unsigned int i = 0;
     while (string[i] != '\0') {
         if ( IsUppercase(string[i]) ) counter++;
+        i++;
     }
 
     return counter;
@@ -198,6 +200,7 @@ unsigned int CstringLowercaseCounter(const char* string) {
     unsigned int i = 0;
     while (string[i] != '\0') {
         if ( IsLowercase(string[i]) ) counter++;
+        i++;
     }
 
     return counter;
@@ -229,6 +232,7 @@ unsigned int CstringLetterCounter(const char* string) {
     unsigned int i = 0;
     while (string[i] != '\0') {
         if ( IsLetter(string[i]) ) counter++;
+        i++;
     }
 
     return counter;
@@ -260,6 +264,7 @@ unsigned int CstringAlphanumericCharCounter(const char* string) {
     unsigned int i = 0;
     while (string[i] != '\0') {
         if ( IsAlphanumeric(string[i]) ) counter++;
+        i++;
     }
 
     return counter;
@@ -291,6 +296,7 @@ unsigned int CstringDigitsCounter(const char* string) {
     unsigned int i = 0;
     while (string[i] != '\0') {
         if ( IsDigit(string[i]) ) counter++;
+        i++;
     }
 
     return counter;
@@ -394,8 +400,8 @@ unsigned int CstringAllToUppercase(char* string) {
         if (IsLowercase(string[i])) {
             string[i] -= 32;
             counter++;
-            i++;
         }
+        i++;
     }
 
     return counter;
@@ -433,8 +439,8 @@ unsigned int CstringAllToLowercase(char* string) {
         if (IsUppercase(string[i])) {
             string[i] += 32;
             counter++;
-            i++;
         }
+        i++;
     }
 
     return counter;
